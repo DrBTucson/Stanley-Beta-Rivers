@@ -48,6 +48,14 @@ function makeRiverCard(river, index, state) {
   details.className = "river-details";
   details.append(status);
 
+  const shopLink = document.createElement("a");
+  shopLink.className = "shop-search-link";
+  shopLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`fly shops near ${river}, ${state.name}`)}`;
+  shopLink.target = "_blank";
+  shopLink.rel = "noopener noreferrer";
+  shopLink.textContent = "FIND NEARBY FLY SHOPS ↗";
+  details.append(shopLink);
+
   const flySamples = document.createElement("div");
   flySamples.className = "fly-samples";
   const flyLabel = document.createElement("span");
