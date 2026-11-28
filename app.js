@@ -20,7 +20,7 @@ function setNote(message) {
   flowNote.lastElementChild.textContent = message;
 }
 
-function makeRiverCard(river, index) {
+function makeRiverCard(river, index, state) {
   const card = document.createElement("article");
   card.className = "river-card";
   card.dataset.river = river;
@@ -44,7 +44,26 @@ function makeRiverCard(river, index) {
   const status = document.createElement("div");
   status.className = "flow-status loading";
   status.textContent = "Finding nearby USGS gauges…";
-  card.append(top, status);
+  const details = document.createElement("div");
+  details.className = "river-details";
+  details.append(status);
+
+  const flySamples = document.createElement("div");
+  flySamples.className = "fly-samples";
+  const flyLabel = document.createElement("span");
+  flyLabel.className = "fly-label";
+  flyLabel.textContent = "FLY BOX STARTERS";
+  const flyList = document.createElement("ul");
+  flyList.className = "fly-list";
+  flyList.setAttribute("aria-label", `Suggested flies for ${river}`);
+  const picks = (state.riverFlyPicks && state.riverFlyPicks[river]) || state.flyPicks;
+  for (const fly of picks) {
+    const item = document.createElement("li");
+    item.textContent = fly;
+    flyList.append(item);
+  }
+  flySamples.append(flyLabel, flyList);
+  card.append(top, details, flySamples);
   return card;
 }
 
@@ -53,7 +72,7 @@ async function loadState(stateCode) {
   const state = window.RIVER_GUIDE_STATES.find((entry) => entry.code === stateCode);
   agencyLink.href = state.agencyUrl;
   agencyLink.textContent = `${state.name} fishing regulations`;
-  riverGrid.replaceChildren(...state.rivers.map(makeRiverCard));
+  riverGrid.replaceChildren(...state.rivers.map((river, index) => makeRiverCard(river, index, state)));
   riverGrid.setAttribute("aria-busy", "true");
   setNote(`Searching USGS monitoring locations in ${state.name}. Possible matches are based on station names.`);
   await Promise.all(state.rivers.map(async (river) => {
@@ -160,7 +179,7 @@ function attachStations(card, river, stations) {
     const station = candidates.find((candidate) => candidate.id === select.value);
     if (station) loadFlow(card, station);
   });
-  card.append(select);
+  card.querySelector(".river-details").append(select);
   return loadFlow(card, candidates[0]);
 }
 
@@ -229,7 +248,7 @@ function addStationLink(card, station) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "USGS STATION ↗";
-  card.append(link);
+  card.querySelector(".river-details").append(link);
 }
 
 function formatTimestamp(value) {

@@ -27,4 +27,4 @@ USGS station names do not always match river names exactly, and a station may be
 
 ## Guide curation
 
-The 120 entries are curated starting points based on general angling recognition and diversity of fishing water, not a comparative scoring system. The guide links to the selected state's official fishing-regulation page and to any matched USGS station. Fishing access, seasons, regulations, species, and conditions change; confirm details with the relevant state fish and wildlife agency before a trip. This release intentionally does not assert specific access or catch claims for individual rivers.
+The 120 entries are curated starting points based on general angling recognition and diversity of fishing water, not a comparative scoring system. River cards include three regional fly-box starter patterns, with alternatives for selected steelhead and warmwater fisheries. They are general suggestions, not river-specific hatch reports; confirm seasonal patterns and fishing regulations with local sources before a trip. The guide links to the selected state's official fishing-regulation page and to any matched USGS station.
