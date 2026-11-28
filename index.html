@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a26">
+  <meta name="description" content="A curated fly-fishing river guide for 12 states, with current USGS streamflow gauges.">
+  <title>River &amp; Rise — Fly-fishing river guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="River and Rise home">
+        <span class="brand-mark" aria-hidden="true">R<span>↗</span></span>
+        <span>RIVER <span class="brand-light">&amp; RISE</span></span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> USGS LIVE FLOW</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">A field guide for the water ahead</p>
+        <h1 id="page-title">Find your<br><em>next river.</em></h1>
+        <p class="lede">Ten standout fishing rivers in each of 12 states, paired with nearby USGS stream gauges so you can check conditions before you go.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="sun"></div>
+        <svg viewBox="0 0 480 270" role="presentation">
+          <path class="mountain-back" d="M0 173 79 95l44 46 64-96 102 128 53-57 71 60 67-52v146H0Z"/>
+          <path class="mountain-front" d="m0 190 64-45 40 27 66-60 54 46 68-72 74 75 54-35 60 44v100H0Z"/>
+          <path class="river" d="M0 218c80-24 110 33 189 14s104-23 157 2 91 23 134 3v33H0Z"/>
+          <path class="river-glint" d="M253 225c33 7 45 21 73 23m-205-15c18 3 28 8 40 14m191-5 30 7"/>
+        </svg>
+        <span class="art-caption">GOOD WATER. GOOD COMPANY.</span>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <div>
+          <p class="eyebrow">12 states · 120 rivers · real-time flow</p>
+          <h2 id="guide-title">Choose your water</h2>
+        </div>
+        <label class="state-picker">
+          <span class="sr-only">Choose a state</span>
+          <select id="state-select" aria-label="Choose a state"></select>
+          <span class="select-arrow" aria-hidden="true">⌄</span>
+        </label>
+      </div>
+      <div class="flow-note" id="flow-note" role="status" aria-live="polite">
+        <span class="note-icon" aria-hidden="true">↗</span>
+        <span>Choose a state to load matching USGS gauges and current streamflow.</span>
+      </div>
+      <div id="river-grid" class="river-grid" aria-live="polite" aria-busy="false"></div>
+      <p class="source-note">Flow readings are provided by the U.S. Geological Survey. A gauge measures conditions at its station—not the whole river. Check <a id="agency-link" href="https://www.michigan.gov/dnr/things-to-do/fishing" target="_blank" rel="noopener noreferrer">state fishing regulations</a> and local conditions before fishing.</p>
+    </section>
+
+    <footer class="footer">
+      <span>MADE FOR THE LONG WAY TO THE WATER.</span>
+      <a href="https://www.usgs.gov/mission-areas/water-resources" target="_blank" rel="noopener noreferrer">USGS WATER DATA <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>
