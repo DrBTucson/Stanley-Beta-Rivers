@@ -63,7 +63,7 @@ button, select { font: inherit; }
 
 .brand-mark span { position: absolute; top: -1px; right: -5px; font: 11px var(--sans); }
 .brand-light { font-weight: 400; }
-.live-label, .eyebrow, .art-caption, .footer, .source-note, .flow-note, .gauge-link, .flow-time {
+.live-label, .eyebrow, .footer, .source-note, .flow-note, .gauge-link, .flow-time {
   font-family: var(--mono);
 }
 
@@ -117,18 +117,15 @@ h1 em { color: var(--green); font-weight: 500; }
 .intro-art {
   position: relative;
   align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 25px -54px 25px 0;
   overflow: hidden;
   background: #e9eee2;
 }
 
-.intro-art svg { position: absolute; width: 100%; height: 100%; inset: 0; }
-.sun { position: absolute; z-index: 1; width: 68px; height: 68px; right: 21%; top: 16%; border-radius: 50%; background: #d4df8a; }
-.mountain-back { fill: #b6c8b3; }
-.mountain-front { fill: #758f7e; }
-.river { fill: #294f49; }
-.river-glint { fill: none; stroke: #b9d1b3; stroke-width: 2; stroke-linecap: round; }
-.art-caption { position: absolute; z-index: 2; bottom: 17px; left: 20px; color: #f4f3e7; font-size: 9px; letter-spacing: .12em; }
+.company-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .guide { padding: 47px 0 48px; }
 .guide-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
@@ -251,10 +248,10 @@ h2 { margin: 0; font-family: var(--serif); font-size: 35px; font-weight: 500; le
   .shell { padding: 0 21px; }
   .masthead { height: 66px; }
   .intro { min-height: auto; grid-template-columns: 1fr; position: relative; }
-  .intro-copy { padding: 40px 0 34px; }
+  .intro-copy { padding: 40px 0 26px; }
   .lede { max-width: 335px; margin-top: 16px; font-size: 13px; }
   h1 { font-size: 57px; }
-  .intro-art { position: absolute; z-index: 0; width: 60%; height: 170px; right: -21px; bottom: 0; margin: 0; opacity: .58; }
+  .intro-art { position: relative; width: auto; height: 180px; margin: 0 0 20px; opacity: 1; }
   .intro-copy { padding-right: 10px; }
   .guide { padding: 35px 0; }
   .guide-heading { align-items: flex-start; flex-direction: column; }
